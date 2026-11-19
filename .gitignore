@@ -1,0 +1,20 @@
+
+# Dependências
+node_modules/
+
+# Arquivos de ambiente e senhas
+.env
+.env.*
+!.env.example
+
+# Arquivos gerados
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

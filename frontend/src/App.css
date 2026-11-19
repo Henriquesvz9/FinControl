@@ -1,0 +1,302 @@
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.topbar {
+  margin-bottom: 35px;
+}
+
+.topbar h1 {
+  font-size: 36px;
+  color: #a78bfa;
+  letter-spacing: -1px;
+}
+
+.topbar p {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.dashboard,
+.historico {
+  background: #172033;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #29364d;
+  margin-bottom: 25px;
+}
+
+.dashboard h2,
+.historico h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.dashboard > p {
+  color: #94a3b8;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #0f172a;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid #334155;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #8b5cf6;
+}
+
+.card h3 {
+  color: #94a3b8;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.card p {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+  margin-bottom: 18px;
+}
+
+.card input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 15px;
+  outline: none;
+}
+
+.card input:focus {
+  border-color: #a78bfa;
+}
+
+.card button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card button:hover {
+  background: #6d28d9;
+}
+
+.historico {
+  margin-top: 25px;
+}
+
+.historico > p {
+  color: #94a3b8;
+  margin-top: 18px;
+}
+
+.lista-historico {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.item-historico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.item-historico:hover {
+  border-color: #64748b;
+}
+
+.item-historico span {
+  color: #cbd5e1;
+  font-weight: bold;
+}
+
+.item-historico p {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.item-historico strong {
+  color: #a78bfa;
+  font-size: 16px;
+}
+
+.acoes-historico {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.excluir-btn {
+  width: auto;
+  padding: 9px 13px;
+  background: #dc2626;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.excluir-btn:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard,
+  .historico {
+    padding: 20px;
+  }
+
+  .topbar h1 {
+    font-size: 30px;
+  }
+
+  .item-historico {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .acoes-historico {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.valor-receita {
+  color: #22c55e !important;
+}
+
+.valor-despesa {
+  color: #ef4444 !important;
+}
+
+.saldo-positivo {
+  color: #22c55e !important;
+}
+
+.saldo-negativo {
+  color: #ef4444 !important;
+}
+
+.saldo-zero {
+  color: #94a3b8 !important;
+}
+
+.editar-btn {
+  width: auto;
+  padding: 9px 13px;
+  background: #2563eb;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.editar-btn:hover {
+  background: #1d4ed8;
+}
+
+.form-edicao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.form-edicao h3 {
+  color: #a78bfa;
+}
+
+.form-edicao input,
+.form-edicao select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 14px;
+}
+
+.botoes-edicao {
+  display: flex;
+  gap: 10px;
+}
+
+.botoes-edicao button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  background: #7c3aed;
+}
+
+.botoes-edicao button:last-child {
+  background: #475569;
+}
