@@ -7,7 +7,6 @@ const cors = require('cors')
 const movimentacaoRoutes = require('./routes/movimentacaoRoutes')
 
 const app = express()
-const PORT = process.env.PORT || 3000
 
 app.use(cors())
 app.use(express.json())
@@ -20,7 +19,13 @@ app.get('/', (req, res) => {
 // Rotas das movimentações
 app.use('/api/movimentacoes', movimentacaoRoutes)
 
-// Iniciar servidor
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`)
-})
+// Iniciar servidor somente quando executado diretamente
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000
+
+  app.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`)
+  })
+}
+
+module.exports = app
