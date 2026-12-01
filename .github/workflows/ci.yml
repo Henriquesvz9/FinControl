@@ -1,0 +1,50 @@
+﻿name: CI - FinControl
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  testes-backend:
+    name: Testes do Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        working-directory: backend
+        run: npm ci
+
+      - name: Executar testes
+        working-directory: backend
+        run: npm test
+
+  lint-frontend:
+    name: Verificar Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        working-directory: frontend
+        run: npm ci
+
+      - name: Verificar código
+        working-directory: frontend
+        run: npm run lint
