@@ -17,7 +17,7 @@ function App() {
   const [descricaoEditando, setDescricaoEditando] = useState('')
   const [valorEditando, setValorEditando] = useState('')
 
-  const API = 'http://localhost:3000/api/movimentacoes'
+  const API = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/movimentacoes'
 
   // Buscar movimentações no banco
   useEffect(() => {
